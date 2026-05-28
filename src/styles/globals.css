@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+
+  /* Brand palette pulled from the Nix Healthcare logo */
+  --color-brand-50: #EAF4FA;
+  --color-brand-100: #C9E2F0;
+  --color-brand-200: #98C9E2;
+  --color-brand-300: #5BABCF;
+  --color-brand-400: #2C92BF;
+  --color-brand-500: #0F7CBF;   /* primary mid blue (logo mark) */
+  --color-brand-600: #0B6FAE;
+  --color-brand-700: #0A5E94;
+  --color-brand-800: #084C78;
+  --color-brand-900: #053A5C;
+  --color-brand-950: #0511F2;   /* electric accent (logo outer petals) */
+
+  --color-ink-900: #0D0D0D;     /* wordmark near-black */
+  --color-ink-800: #2F2E2E;     /* wordmark dark grey */
+  --color-ink-700: #3F3E3E;
+  --color-ink-500: #6B7280;
+  --color-ink-400: #9CA3AF;
+
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F9FAFB;
+  --color-surface-border: #E5E7EB;
+
+  --color-accent-teal: #0D9488;
+  --color-accent-amber: #F59E0B;
+  --color-accent-success: #10B981;
+  --color-accent-danger: #EF4444;
+
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-700);
+    background: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply text-[15px] leading-relaxed;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [type='submit']:not(:disabled),
+  [type='button']:not(:disabled),
+  [type='reset']:not(:disabled),
+  summary,
+  label[for],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [type='submit']:disabled,
+  [type='button']:disabled {
+    cursor: not-allowed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-[1200px] mx-auto px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-20 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-600;
+  }
+}
