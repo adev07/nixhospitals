@@ -9,7 +9,7 @@ export const home = {
     { label: 'Doctors', href: '/doctors' },
     { label: 'Ayurveda', href: '/#ayurveda' },
     { label: 'Teleconsult', href: '/#teleconsult' },
-    { label: 'About', href: '/#about' },
+    { label: 'About', href: '/about' },
   ],
   nav_cta: 'Free Consultation',
 

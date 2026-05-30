@@ -1,8 +1,11 @@
+'use client';
+
 import { Clock, Mail, Phone } from 'lucide-react';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function TopBar() {
+  const home = useHome();
   return (
     <div className='hidden border-b border-white/5 bg-ink-900 text-white/70 md:block'>
       <div className='container-page flex items-center justify-between py-2 text-xs'>

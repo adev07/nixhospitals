@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Banknote,
   BadgeCheck,
@@ -7,7 +9,7 @@ import {
   UserRound,
 } from 'lucide-react';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 const iconMap = {
   ShieldCheck,
@@ -19,6 +21,7 @@ const iconMap = {
 } as const;
 
 export function TrustBar() {
+  const home = useHome();
   return (
     <section className='border-y border-surface-border bg-surface-muted'>
       <div className='container-page grid grid-cols-2 gap-x-6 gap-y-4 py-6 sm:grid-cols-3 lg:grid-cols-6 lg:py-5'>

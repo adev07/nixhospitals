@@ -1,11 +1,14 @@
+'use client';
+
 import { ArrowUpRight, Globe2, MapPin, Star, Stethoscope } from 'lucide-react';
 import Link from 'next/link';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 import { cn } from '@/lib/utils';
 
 export function Hospitals() {
+  const home = useHome();
   return (
     <section id='hospitals' className='section-pad bg-surface-muted'>
       <div className='container-page'>
