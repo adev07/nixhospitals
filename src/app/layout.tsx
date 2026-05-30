@@ -4,6 +4,7 @@ import * as React from 'react';
 
 import '@/styles/globals.css';
 
+import { I18nProvider } from '@/lib/i18n/I18nProvider';
 import { siteConfig } from '@/constant/config';
 
 const figtree = Figtree({
@@ -53,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang='en' className={`${figtree.variable} ${fraunces.variable}`}>
       <body className='overflow-x-hidden bg-surface text-ink-700 antialiased'>
-        {children}
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   );

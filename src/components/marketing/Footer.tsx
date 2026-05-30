@@ -1,9 +1,12 @@
+'use client';
+
 import Image from 'next/image';
 
 import { Input } from '@/components/ui/Input';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function Footer() {
+  const home = useHome();
   return (
     <footer className='bg-ink-900 text-white/70'>
       <div className='container-page py-16 lg:py-20'>

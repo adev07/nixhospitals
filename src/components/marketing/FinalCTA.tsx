@@ -1,10 +1,13 @@
+'use client';
+
 import { ArrowRight, Phone } from 'lucide-react';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
 import { Button } from '@/components/ui/Button';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function FinalCTA() {
+  const home = useHome();
   return (
     <section className='section-pad'>
       <div className='container-page'>

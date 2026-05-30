@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ArrowRight,
   ClipboardList,
@@ -8,11 +10,12 @@ import {
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 const STEP_ICONS = [FileSearch, ClipboardList, Plane, HeartPulse, Video] as const;
 
 export function Journey() {
+  const home = useHome();
   return (
     <section id='journey' className='section-pad bg-surface-muted'>
       <div className='container-page'>

@@ -1,9 +1,12 @@
+'use client';
+
 import { ArrowUpRight, Clock, Leaf } from 'lucide-react';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function Ayurveda() {
+  const home = useHome();
   return (
     <section
       id='ayurveda'

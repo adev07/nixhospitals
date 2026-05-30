@@ -5,11 +5,13 @@ import Link from 'next/link';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/Button';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 
 export function MainNav() {
+  const home = useHome();
   const [open, setOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -38,18 +40,22 @@ export function MainNav() {
           ))}
         </nav>
 
-        <div className='hidden md:block'>
+        <div className='hidden items-center gap-2 md:flex'>
+          <LanguageSwitcher />
           <Button size='md'>{home.nav_cta}</Button>
         </div>
 
-        <button
-          type='button'
-          onClick={() => setOpen(true)}
-          aria-label='Open menu'
-          className='inline-flex h-10 w-10 items-center justify-center rounded-lg border border-surface-border text-ink-700 md:hidden'
-        >
-          <Menu className='h-5 w-5' />
-        </button>
+        <div className='flex items-center gap-2 md:hidden'>
+          <LanguageSwitcher compact />
+          <button
+            type='button'
+            onClick={() => setOpen(true)}
+            aria-label='Open menu'
+            className='inline-flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-ink-700'
+          >
+            <Menu className='h-5 w-5' />
+          </button>
+        </div>
       </div>
 
       {open && (

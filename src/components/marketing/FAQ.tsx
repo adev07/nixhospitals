@@ -1,7 +1,10 @@
+'use client';
+
 import { Accordion } from '@/components/ui/Accordion';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function FAQ() {
+  const home = useHome();
   return (
     <section className='section-pad bg-surface-muted'>
       <div className='container-page'>
