@@ -2,9 +2,9 @@ import { ArrowUpRight, ShieldCheck, Stethoscope } from 'lucide-react';
 import Link from 'next/link';
 
 import { SmartImage as Image } from '@/components/ui/SmartImage';
-import { home } from '@/lib/data/home';
+import { HomeData } from '@/lib/data/home';
 
-type Treatment = (typeof home)['treatments'][number];
+type Treatment = HomeData['treatments'][number];
 
 export function TreatmentCard({ t }: { t: Treatment }) {
   const href = t.href ?? '/treatments';

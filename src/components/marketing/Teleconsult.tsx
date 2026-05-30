@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ArrowRight,
   BellRing,
@@ -9,11 +11,12 @@ import {
 
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 const iconMap = { Video, FileText, Pill, BellRing } as const;
 
 export function Teleconsult() {
+  const home = useHome();
   return (
     <section id='teleconsult' className='section-pad'>
       <div className='container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16'>

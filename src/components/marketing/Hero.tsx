@@ -1,10 +1,13 @@
+'use client';
+
 import { ArrowRight, Award, Search, Sparkles, Star } from 'lucide-react';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
 import { Button } from '@/components/ui/Button';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function Hero() {
+  const home = useHome();
   return (
     <section className='relative overflow-hidden bg-gradient-to-b from-brand-50/40 via-white to-white'>
       {/* Subtle blue blob */}

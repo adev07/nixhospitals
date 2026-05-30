@@ -1,11 +1,14 @@
+'use client';
+
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 import { TreatmentCard } from './TreatmentCard';
 
 export function Treatments() {
+  const home = useHome();
   return (
     <section
       id='treatments'

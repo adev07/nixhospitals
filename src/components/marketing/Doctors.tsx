@@ -1,9 +1,11 @@
+'use client';
+
 import { ArrowUpRight, Award, BriefcaseMedical, Star } from 'lucide-react';
 import Link from 'next/link';
 
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 import { DOCTORS } from '@/lib/data/doctors';
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 // Map by display name → slug so the homepage cards (which use the simplified
 // `home.doctors` data) can resolve to real profile routes.
@@ -12,6 +14,7 @@ const SLUG_BY_NAME = Object.fromEntries(
 ) as Record<string, string>;
 
 export function Doctors() {
+  const home = useHome();
   return (
     <section id='doctors' className='section-pad'>
       <div className='container-page'>

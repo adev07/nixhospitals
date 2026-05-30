@@ -1,9 +1,12 @@
+'use client';
+
 import { Quote, Star } from 'lucide-react';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
-import { home } from '@/lib/data/home';
+import { useHome } from '@/lib/i18n/useHome';
 
 export function Testimonials() {
+  const home = useHome();
   return (
     <section className='section-pad'>
       <div className='container-page'>
