@@ -1,19 +1,10 @@
 'use client';
 
-import {
-  ArrowRight,
-  BellRing,
-  FileText,
-  Pill,
-  ShieldCheck,
-  Video,
-} from 'lucide-react';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useHome } from '@/lib/i18n/useHome';
-
-const iconMap = { Video, FileText, Pill, BellRing } as const;
 
 export function Teleconsult() {
   const home = useHome();
@@ -21,31 +12,25 @@ export function Teleconsult() {
     <section id='teleconsult' className='section-pad'>
       <div className='container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16'>
         <div>
-          <span className='eyebrow'>{home.teleconsult_eyebrow}</span>
+          <span className='eyebrow'>{home.why_eyebrow}</span>
           <h2 className='mt-3 text-3xl tracking-tight text-ink-900 lg:text-[42px]'>
-            {home.teleconsult_title}
+            {home.why_advantages_title}
           </h2>
           <p className='mt-4 text-[15px] leading-relaxed text-ink-500'>
             {home.teleconsult_sub}
           </p>
 
-          <ul className='mt-10 space-y-6'>
-            {home.teleconsult_features.map((f) => {
-              const Icon = iconMap[f.icon];
-              return (
-                <li key={f.title} className='flex gap-4'>
-                  <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600'>
-                    <Icon className='h-5 w-5' />
-                  </div>
-                  <div>
-                    <div className='font-medium text-ink-900'>{f.title}</div>
-                    <p className='mt-1 text-sm leading-relaxed text-ink-500'>
-                      {f.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
+          <ul className='mt-8 grid gap-x-6 gap-y-3.5 sm:grid-cols-2'>
+            {home.why_advantages.map((adv) => (
+              <li key={adv} className='flex items-start gap-3'>
+                <span className='mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600'>
+                  <Check className='h-3 w-3' />
+                </span>
+                <span className='text-sm leading-relaxed text-ink-700'>
+                  {adv}
+                </span>
+              </li>
+            ))}
           </ul>
 
           <div className='mt-10 flex flex-wrap gap-3'>

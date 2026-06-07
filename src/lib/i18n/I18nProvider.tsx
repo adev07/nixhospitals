@@ -3,11 +3,29 @@
 import * as React from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 
-import i18n from './index';
-import { isRtl, LanguageCode } from './languages';
+import i18n, { LANG_STORAGE_KEY } from './index';
+import { isRtl, LANGUAGE_CODES, LanguageCode } from './languages';
 
 function HtmlAttrsSync({ children }: { children: React.ReactNode }) {
   const { i18n: i18nInstance } = useTranslation();
+
+  // After mount, switch to the language saved in localStorage. Doing this in an
+  // effect (not at init) keeps the first client render identical to the server
+  // render, preventing hydration mismatches.
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (
+        saved &&
+        (LANGUAGE_CODES as readonly string[]).includes(saved) &&
+        saved !== i18nInstance.language
+      ) {
+        i18nInstance.changeLanguage(saved);
+      }
+    } catch {
+      /* localStorage unavailable — keep default language */
+    }
+  }, [i18nInstance]);
 
   React.useEffect(() => {
     const apply = (lng: string) => {

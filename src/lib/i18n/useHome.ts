@@ -26,6 +26,11 @@ export function useLanguage() {
   const setLanguage = React.useCallback(
     (code: LanguageCode) => {
       i18n.changeLanguage(code);
+      try {
+        window.localStorage.setItem('nix-lang', code);
+      } catch {
+        /* localStorage unavailable — selection persists for this session only */
+      }
     },
     [i18n],
   );

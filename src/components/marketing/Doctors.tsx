@@ -16,7 +16,7 @@ const SLUG_BY_NAME = Object.fromEntries(
 export function Doctors() {
   const home = useHome();
   return (
-    <section id='doctors' className='section-pad'>
+    <section id='doctors' className='section-pad bg-surface-muted'>
       <div className='container-page'>
         <div className='mx-auto max-w-3xl text-center'>
           <span className='eyebrow'>{home.doctors_eyebrow}</span>

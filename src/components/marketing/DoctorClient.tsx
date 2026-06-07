@@ -26,6 +26,7 @@ import {
   DoctorRecord,
   getSimilarDoctors,
 } from '@/lib/data/doctors';
+import { useT, useTranslatedData } from '@/lib/i18n/useTranslated';
 import { cn } from '@/lib/utils';
 
 const highlightIconMap = {
@@ -55,9 +56,12 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
+export function DoctorClient({ doctor: rawDoctor }: { doctor: DoctorRecord }) {
   const [tab, setTab] = React.useState<Tab>('Overview');
-  const similar = getSimilarDoctors(doctor);
+  const t = useT();
+  const doctor = useTranslatedData(rawDoctor, `doctor:${rawDoctor.slug}`);
+  const similar = getSimilarDoctors(rawDoctor);
+  const tabLabels = useTranslatedData([...DOCTOR_TABS], 'doctor-tabs');
 
   return (
     <>
@@ -66,11 +70,11 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
         <div className='container-page py-10'>
           <nav className='mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-500'>
             <Link href='/' className='hover:text-brand-700'>
-              Home
+              {t('Home')}
             </Link>
             <span>/</span>
             <Link href='/#doctors' className='hover:text-brand-700'>
-              Doctors
+              {t('Doctors')}
             </Link>
             <span>/</span>
             <span className='text-ink-700'>{doctor.name}</span>
@@ -112,7 +116,7 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
                 </span>
                 <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700'>
                   <CheckCircle className='h-3 w-3' />
-                  Verified
+                  {t('Verified')}
                 </span>
                 <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700'>
                   <Award className='h-3 w-3' />
@@ -124,7 +128,7 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
               </div>
 
               <div className='mt-3 text-xs text-ink-500'>
-                Languages: {doctor.languages.join(', ')}
+                {t('Languages')}: {doctor.languages.join(', ')}
               </div>
             </div>
 
@@ -136,7 +140,7 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
                 <Stars n={5} />
               </div>
               <div className='mt-2 text-xs text-ink-500'>
-                {doctor.reviews} reviews
+                {doctor.reviews} {t('reviews')}
               </div>
             </div>
           </div>
@@ -144,12 +148,12 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
           {/* Stat strip */}
           <div className='mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-surface-border bg-surface-border sm:grid-cols-3 lg:grid-cols-6'>
             {[
-              [`${doctor.exp} yrs`, 'Experience'],
-              [doctor.surgeries, 'Surgeries'],
-              [doctor.consultFee, 'Consult Fee'],
-              [doctor.videoFee, 'Video Fee'],
-              [doctor.waitTime, 'Wait Time'],
-              [doctor.response, 'Response'],
+              [`${doctor.exp} ${t('yrs')}`, t('Experience')],
+              [doctor.surgeries, t('Surgeries')],
+              [doctor.consultFee, t('Consult Fee')],
+              [doctor.videoFee, t('Video Fee')],
+              [doctor.waitTime, t('Wait Time')],
+              [doctor.response, t('Response')],
             ].map(([v, l]) => (
               <div key={l} className='bg-white p-4 text-center'>
                 <div className='text-base font-bold text-ink-900'>{v}</div>
@@ -160,19 +164,19 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
 
           {/* Tabs */}
           <div className='mt-8 -mx-2 flex gap-1 overflow-x-auto border-b border-surface-border px-2'>
-            {DOCTOR_TABS.map((t) => (
+            {DOCTOR_TABS.map((tabKey, i) => (
               <button
-                key={t}
+                key={tabKey}
                 type='button'
-                onClick={() => setTab(t)}
+                onClick={() => setTab(tabKey)}
                 className={cn(
                   'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors',
-                  tab === t
+                  tab === tabKey
                     ? 'border-brand-600 text-brand-700'
                     : 'border-transparent text-ink-500 hover:text-ink-900',
                 )}
               >
-                {t}
+                {tabLabels[i]}
               </button>
             ))}
           </div>
@@ -203,10 +207,13 @@ export function DoctorClient({ doctor }: { doctor: DoctorRecord }) {
 }
 
 function OverviewTab({ doctor }: { doctor: DoctorRecord }) {
+  const t = useT();
   return (
     <>
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h2 className='text-lg text-ink-900'>About {doctor.name}</h2>
+        <h2 className='text-lg text-ink-900'>
+          {t('About')} {doctor.name}
+        </h2>
         {doctor.about.map((p, i) => (
           <p
             key={i}
@@ -240,7 +247,7 @@ function OverviewTab({ doctor }: { doctor: DoctorRecord }) {
       </div>
 
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h3 className='text-lg text-ink-900'>Awards & Recognitions</h3>
+        <h3 className='text-lg text-ink-900'>{t('Awards & Recognitions')}</h3>
         <ul className='mt-4 divide-y divide-surface-border'>
           {doctor.awards.map((a) => (
             <li
@@ -265,7 +272,7 @@ function OverviewTab({ doctor }: { doctor: DoctorRecord }) {
       </div>
 
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h3 className='text-lg text-ink-900'>Conditions Treated</h3>
+        <h3 className='text-lg text-ink-900'>{t('Conditions Treated')}</h3>
         <div className='mt-3 flex flex-wrap gap-2'>
           {doctor.conditions.map((c) => (
             <span
@@ -282,12 +289,13 @@ function OverviewTab({ doctor }: { doctor: DoctorRecord }) {
 }
 
 function ExperienceTab({ doctor }: { doctor: DoctorRecord }) {
+  const t = useT();
   return (
     <>
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h2 className='text-lg text-ink-900'>Work Experience</h2>
+        <h2 className='text-lg text-ink-900'>{t('Work Experience')}</h2>
         <p className='mt-1 text-xs text-ink-500'>
-          Clinical positions over {doctor.exp} years.
+          {t('Clinical positions over')} {doctor.exp} {t('years.')}
         </p>
         <ol className='relative mt-6 space-y-6 border-l border-brand-100 pl-6'>
           {doctor.experience.map((e) => (
@@ -322,7 +330,7 @@ function ExperienceTab({ doctor }: { doctor: DoctorRecord }) {
       </div>
 
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h2 className='text-lg text-ink-900'>Education & Training</h2>
+        <h2 className='text-lg text-ink-900'>{t('Education & Training')}</h2>
         <ul className='mt-4 divide-y divide-surface-border'>
           {doctor.education.map((ed) => (
             <li
@@ -347,7 +355,7 @@ function ExperienceTab({ doctor }: { doctor: DoctorRecord }) {
       </div>
 
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h2 className='text-lg text-ink-900'>Professional Memberships</h2>
+        <h2 className='text-lg text-ink-900'>{t('Professional Memberships')}</h2>
         <ul className='mt-4 grid gap-2 sm:grid-cols-2'>
           {doctor.memberships.map((m) => (
             <li
@@ -371,59 +379,61 @@ function TreatmentsTab({
   doctor: DoctorRecord;
   onBook: () => void;
 }) {
+  const t = useT();
   return (
     <div className='overflow-hidden rounded-xl border border-surface-border bg-white'>
       <div className='border-b border-surface-border p-5'>
-        <h2 className='text-lg text-ink-900'>Treatments & Procedures</h2>
+        <h2 className='text-lg text-ink-900'>{t('Treatments & Procedures')}</h2>
         <p className='mt-1 text-xs text-ink-500'>
-          {doctor.treatments.length} procedures with verified success rates.
+          {doctor.treatments.length}{' '}
+          {t('procedures with verified success rates.')}
         </p>
       </div>
       <div className='overflow-x-auto'>
         <table className='w-full min-w-[640px] text-sm'>
           <thead className='bg-surface-muted text-left text-xs uppercase tracking-wider text-ink-500'>
             <tr>
-              <th className='px-5 py-3 font-semibold'>Procedure</th>
-              <th className='px-5 py-3 font-semibold'>Cost</th>
-              <th className='px-5 py-3 font-semibold'>Success Rate</th>
-              <th className='px-5 py-3 font-semibold'>Volume</th>
+              <th className='px-5 py-3 font-semibold'>{t('Procedure')}</th>
+              <th className='px-5 py-3 font-semibold'>{t('Cost')}</th>
+              <th className='px-5 py-3 font-semibold'>{t('Success Rate')}</th>
+              <th className='px-5 py-3 font-semibold'>{t('Volume')}</th>
               <th className='px-5 py-3' />
             </tr>
           </thead>
           <tbody>
-            {doctor.treatments.map((t) => (
+            {doctor.treatments.map((tr) => (
               <tr
-                key={t.name}
+                key={tr.name}
                 className='border-b border-surface-border last:border-none hover:bg-surface-muted'
               >
                 <td className='px-5 py-4'>
                   <div className='flex items-center gap-2'>
-                    <span className='font-semibold text-ink-900'>{t.name}</span>
-                    {t.popular && (
+                    <span className='font-semibold text-ink-900'>{tr.name}</span>
+                    {tr.popular && (
                       <span className='inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700'>
-                        Popular
+                        {t('Popular')}
                       </span>
                     )}
                   </div>
                 </td>
-                <td className='px-5 py-4 font-semibold text-ink-900'>{t.cost}</td>
+                <td className='px-5 py-4 font-semibold text-ink-900'>{tr.cost}</td>
                 <td className='px-5 py-4'>
                   <div className='flex items-center gap-2'>
                     <div className='h-1.5 w-20 overflow-hidden rounded-full bg-surface-border'>
                       <div
                         className='h-full bg-brand-600'
-                        style={{ width: `${t.success}%` }}
+                        style={{ width: `${tr.success}%` }}
                       />
                     </div>
                     <span className='text-xs font-semibold text-ink-900'>
-                      {t.success}%
+                      {tr.success}%
                     </span>
                   </div>
                 </td>
-                <td className='px-5 py-4 text-ink-500'>{t.vol}</td>
+                <td className='px-5 py-4 text-ink-500'>{tr.vol}</td>
                 <td className='whitespace-nowrap px-5 py-4 text-right'>
                   <Button size='sm' onClick={onBook} className='whitespace-nowrap'>
-                    Get Quote
+                    {t('Get Quote')}
                   </Button>
                 </td>
               </tr>
@@ -436,6 +446,7 @@ function TreatmentsTab({
 }
 
 function ReviewsTab({ doctor }: { doctor: DoctorRecord }) {
+  const t = useT();
   return (
     <>
       <div className='rounded-xl border border-surface-border bg-white p-6'>
@@ -446,7 +457,7 @@ function ReviewsTab({ doctor }: { doctor: DoctorRecord }) {
             </div>
             <Stars n={5} />
             <div className='mt-1 text-xs text-ink-500'>
-              {doctor.reviews} verified patients
+              {doctor.reviews} {t('verified patients')}
             </div>
           </div>
           <div className='flex-1 min-w-[200px] space-y-2'>
@@ -493,18 +504,18 @@ function ReviewsTab({ doctor }: { doctor: DoctorRecord }) {
           </div>
           <div className='mt-3 flex flex-wrap gap-2'>
             <span className='inline-flex items-center rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-medium text-brand-700'>
-              Treatment: {r.treatment}
+              {t('Treatment')}: {r.treatment}
             </span>
             <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700'>
               <CheckCircle className='h-3 w-3' />
-              Verified
+              {t('Verified')}
             </span>
           </div>
           <p className='mt-4 text-[15px] italic leading-relaxed text-ink-700'>
             “{r.text}”
           </p>
           <button className='mt-4 inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-white px-3 py-1 text-xs text-ink-500 hover:text-ink-900'>
-            Helpful ({r.helpful})
+            {t('Helpful')} ({r.helpful})
           </button>
         </article>
       ))}
@@ -513,11 +524,13 @@ function ReviewsTab({ doctor }: { doctor: DoctorRecord }) {
 }
 
 function PublicationsTab({ doctor }: { doctor: DoctorRecord }) {
+  const t = useT();
   return (
     <div className='rounded-xl border border-surface-border bg-white p-6'>
-      <h2 className='text-lg text-ink-900'>Research & Publications</h2>
+      <h2 className='text-lg text-ink-900'>{t('Research & Publications')}</h2>
       <p className='mt-1 text-xs text-ink-500'>
-        Selected peer-reviewed papers. {doctor.publications.length} of many.
+        {t('Selected peer-reviewed papers.')} {doctor.publications.length}{' '}
+        {t('of many.')}
       </p>
       <ul className='mt-5 divide-y divide-surface-border'>
         {doctor.publications.map((p) => (
@@ -540,7 +553,7 @@ function PublicationsTab({ doctor }: { doctor: DoctorRecord }) {
               href='#'
               className='shrink-0 text-xs font-medium text-brand-600 hover:text-brand-700'
             >
-              View →
+              {t('View')} →
             </a>
           </li>
         ))}
@@ -550,6 +563,7 @@ function PublicationsTab({ doctor }: { doctor: DoctorRecord }) {
 }
 
 function BookTab({ doctor }: { doctor: DoctorRecord }) {
+  const t = useT();
   const [type, setType] = React.useState<'inperson' | 'video'>('inperson');
   const [submitted, setSubmitted] = React.useState(false);
   const [form, setForm] = React.useState({
@@ -566,18 +580,20 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
         <div className='mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700'>
           <CheckCircle className='h-6 w-6' />
         </div>
-        <h3 className='mt-4 text-xl text-ink-900'>Appointment Requested</h3>
+        <h3 className='mt-4 text-xl text-ink-900'>
+          {t('Appointment Requested')}
+        </h3>
         <p className='mx-auto mt-2 max-w-md text-sm text-ink-500'>
-          Our International Patient Services team will confirm your{' '}
-          {type === 'video' ? 'video call' : 'in-person'} appointment within 1
-          hour via WhatsApp.
+          {t('Our International Patient Services team will confirm your')}{' '}
+          {type === 'video' ? t('video call') : t('in-person')}{' '}
+          {t('appointment within 1 hour via WhatsApp.')}
         </p>
         <Button
           variant='secondary'
           className='mt-5'
           onClick={() => setSubmitted(false)}
         >
-          Book Another
+          {t('Book Another')}
         </Button>
       </div>
     );
@@ -585,9 +601,9 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
 
   return (
     <div className='rounded-xl border border-surface-border bg-white p-6'>
-      <h2 className='text-lg text-ink-900'>Book a Consultation</h2>
+      <h2 className='text-lg text-ink-900'>{t('Book a Consultation')}</h2>
       <p className='mt-1 text-xs text-ink-500'>
-        Choose type, fill in your details. We&apos;ll confirm within 1 hour.
+        {t("Choose type, fill in your details. We'll confirm within 1 hour.")}
       </p>
 
       <div className='mt-5 grid gap-3 sm:grid-cols-2'>
@@ -595,15 +611,15 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
           [
             {
               id: 'inperson',
-              label: 'In-Person',
+              label: t('In-Person'),
               fee: doctor.consultFee,
               sub: doctor.hospital,
             },
             {
               id: 'video',
-              label: 'Video Call',
+              label: t('Video Call'),
               fee: doctor.videoFee,
-              sub: 'Online consultation',
+              sub: t('Online consultation'),
             },
           ] as const
         ).map((opt) => (
@@ -632,10 +648,10 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
       <div className='mt-5 grid gap-3 sm:grid-cols-2'>
         {(
           [
-            { key: 'name', label: 'Patient Name', type: 'text', placeholder: 'Full name' },
-            { key: 'phone', label: 'Phone / WhatsApp', type: 'tel', placeholder: '+1 234 567 8900' },
-            { key: 'country', label: 'Country', type: 'text', placeholder: 'United Kingdom' },
-            { key: 'date', label: 'Preferred Date', type: 'date', placeholder: '' },
+            { key: 'name', label: t('Patient Name'), type: 'text', placeholder: t('Full name') },
+            { key: 'phone', label: t('Phone / WhatsApp'), type: 'tel', placeholder: '+1 234 567 8900' },
+            { key: 'country', label: t('Country'), type: 'text', placeholder: 'United Kingdom' },
+            { key: 'date', label: t('Preferred Date'), type: 'date', placeholder: '' },
           ] as const
         ).map((f) => (
           <div key={f.key}>
@@ -655,11 +671,11 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
         ))}
         <div className='sm:col-span-2'>
           <label className='text-xs font-medium uppercase tracking-wider text-ink-500'>
-            Diagnosis / Reason
+            {t('Diagnosis / Reason')}
           </label>
           <textarea
             rows={3}
-            placeholder={`Describe your condition or question for ${doctor.name}.`}
+            placeholder={`${t('Describe your condition or question for')} ${doctor.name}.`}
             value={form.notes}
             onChange={(e) => setForm({ ...form, notes: e.target.value })}
             className='mt-1.5 w-full rounded-lg border border-surface-border bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500'
@@ -675,11 +691,13 @@ function BookTab({ doctor }: { doctor: DoctorRecord }) {
           setSubmitted(true);
         }}
       >
-        Confirm {type === 'video' ? 'Video Call' : 'In-Person'} Appointment
+        {t('Confirm')}{' '}
+        {type === 'video' ? t('Video Call') : t('In-Person')}{' '}
+        {t('Appointment')}
         <ArrowRight className='h-4 w-4' />
       </Button>
       <p className='mt-2 text-xs text-ink-500'>
-        Your details are private and secure.
+        {t('Your details are private and secure.')}
       </p>
     </div>
   );
@@ -692,11 +710,12 @@ function SimilarSidebar({
   doctor: DoctorRecord;
   similar: DoctorRecord[];
 }) {
+  const t = useT();
   return (
     <aside className='space-y-4 lg:sticky lg:top-20 lg:self-start'>
       <div className='rounded-xl border border-surface-border bg-white p-5'>
         <div className='text-xs font-semibold uppercase tracking-wider text-ink-700'>
-          Similar Specialists
+          {t('Similar Specialists')}
         </div>
         <ul className='mt-4 space-y-4'>
           {similar.map((d) => (
@@ -717,14 +736,14 @@ function SimilarSidebar({
                 >
                   {d.name}
                 </Link>
-                <div className='text-xs text-ink-500'>{d.specialty}</div>
+                <div className='text-xs text-ink-500'>{t(d.specialty)}</div>
                 <div className='text-xs text-ink-500'>{d.hospital}</div>
                 <div className='mt-1 flex items-center gap-2 text-xs'>
                   <span className='inline-flex items-center gap-1 font-semibold text-emerald-700'>
                     <Star className='h-3 w-3 fill-emerald-600 text-emerald-600' />
                     {d.rating}
                   </span>
-                  <span className='text-ink-500'>{d.exp} yrs</span>
+                  <span className='text-ink-500'>{d.exp} {t('yrs')}</span>
                 </div>
               </div>
             </li>
@@ -735,18 +754,18 @@ function SimilarSidebar({
       <div className='rounded-xl border border-emerald-100 bg-emerald-50/40 p-5'>
         <MessageCircle className='h-5 w-5 text-emerald-700' />
         <div className='mt-3 text-sm font-semibold text-emerald-800'>
-          Need help choosing?
+          {t('Need help choosing?')}
         </div>
         <p className='mt-1 text-xs leading-relaxed text-ink-500'>
-          Talk to a free coordinator who will match you with the best surgeon
-          for your case. Asking about {doctor.name.split(' ').slice(-1)[0]}?
-          They&apos;ll guide you.
+          {t(
+            'Talk to a free coordinator who will match you with the best surgeon for your case.',
+          )}
         </p>
         <Button
           size='sm'
           className='mt-3 w-full bg-emerald-600 hover:bg-emerald-700'
         >
-          Get Free Guidance
+          {t('Get Free Guidance')}
         </Button>
       </div>
     </aside>
