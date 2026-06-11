@@ -7,7 +7,7 @@ export const home = {
     { label: 'Treatments', href: '/treatments' },
     { label: 'Hospitals', href: '/hospitals' },
     { label: 'Doctors', href: '/doctors' },
-    { label: 'Ayurveda', href: '/#ayurveda' },
+    { label: 'Ayurveda', href: '/ayurveda' },
     { label: 'Teleconsult', href: '/#teleconsult' },
     { label: 'About', href: '/about' },
   ],
@@ -208,6 +208,19 @@ export const home = {
     { name: 'Rasayana Therapy', duration: '21–30 days', desc: 'Anti-ageing rejuvenation using rare Himalayan herbs, revitalising immunity and cognitive function.', price: 'From ₹72,000', image: 'https://images.unsplash.com/photo-1611072172377-0cabc3addb30?auto=format&fit=crop&w=800&q=80' },
     { name: 'Kizhi & Pizhichil', duration: '10–14 days', desc: 'Bolus massage and oil bath therapy for chronic joint disorders and paralysis recovery.', price: 'From ₹42,000', image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80' },
   ],
+  ayurveda_explore_btn: 'Explore Treatments',
+  ayurveda_programmes_title: 'Signature Ayurvedic Programmes',
+  ayurveda_programmes_sub:
+    'Structured, residential therapies tailored to your condition — from deep detox to rejuvenation.',
+  ayurveda_starting_at: 'Starting at',
+  ayurveda_why_title: 'Why Choose Nix for Ayurveda',
+  ayurveda_benefits: [
+    { title: 'Government-Certified Centres', desc: 'Every programme is delivered at Ministry of AYUSH-recognised Kerala centres, regulated to the same standards as our partner hospitals.' },
+    { title: 'Authentic Classical Therapies', desc: '5,000-year-old protocols — Panchakarma, Shirodhara, Rasayana — administered by vaidyas trained in lineage Ayurvedic medicine.' },
+    { title: 'Doctor-Led & Evidence-Based', desc: 'Each plan begins with a clinical consultation and is monitored by physicians, so traditional healing complements your medical care.' },
+    { title: 'Complete Wellness Stays', desc: 'We coordinate accommodation, diet, yoga, and travel so your recovery in Kerala or the Himalayas is seamless from arrival to departure.' },
+  ],
+  ayurveda_faq_title: 'Ayurveda — Common Questions',
 
   teleconsult_eyebrow: 'Teleconsultation',
   teleconsult_title: "Consult India's Best Doctors. From Your Home.",

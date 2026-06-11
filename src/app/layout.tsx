@@ -5,6 +5,8 @@ import * as React from 'react';
 import '@/styles/globals.css';
 
 import { I18nProvider } from '@/lib/i18n/I18nProvider';
+import { getServerLang } from '@/lib/i18n/getServerLang';
+import { isRtl } from '@/lib/i18n/languages';
 import { siteConfig } from '@/constant/config';
 
 const figtree = Figtree({
@@ -46,15 +48,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const lang = await getServerLang();
+
   return (
-    <html lang='en' className={`${figtree.variable} ${fraunces.variable}`}>
+    <html
+      lang={lang}
+      dir={isRtl(lang) ? 'rtl' : 'ltr'}
+      className={`${figtree.variable} ${fraunces.variable}`}
+    >
       <body className='overflow-x-hidden bg-surface text-ink-700 antialiased'>
-        <I18nProvider>{children}</I18nProvider>
+        <I18nProvider initialLang={lang}>{children}</I18nProvider>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { useHome } from '@/lib/i18n/useHome';
 
@@ -49,13 +49,13 @@ export function Treatments() {
       </div>
 
       <div className='mt-12 flex justify-center'>
-        <Link
+        <LocalizedLink
           href='/treatments'
           className='inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50'
         >
           View all treatments
           <ArrowUpRight className='h-4 w-4' />
-        </Link>
+        </LocalizedLink>
       </div>
     </Section>
   );

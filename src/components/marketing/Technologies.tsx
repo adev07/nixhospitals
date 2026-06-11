@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Cpu } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { useHome } from '@/lib/i18n/useHome';
 
@@ -18,18 +18,18 @@ export function Technologies() {
           sub={home.tech_sub}
           align='left'
         />
-        <Link
+        <LocalizedLink
           href='/hospitals'
           className='inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-600'
         >
           {home.tech_all_btn}
           <ArrowUpRight className='h-4 w-4' />
-        </Link>
+        </LocalizedLink>
       </div>
 
       <div className='mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'>
         {home.technologies.map((tech) => (
-          <Link
+          <LocalizedLink
             key={tech}
             href='/hospitals'
             className='group flex items-center gap-3 rounded-xl border border-surface-border bg-white px-4 py-3.5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md'
@@ -40,7 +40,7 @@ export function Technologies() {
             <span className='text-sm font-medium leading-snug text-ink-800'>
               {tech}
             </span>
-          </Link>
+          </LocalizedLink>
         ))}
       </div>
     </Section>

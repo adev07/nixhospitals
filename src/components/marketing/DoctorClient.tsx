@@ -16,7 +16,7 @@ import {
   Star,
   Trophy,
 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -69,13 +69,13 @@ export function DoctorClient({ doctor: rawDoctor }: { doctor: DoctorRecord }) {
       <section className='border-b border-surface-border bg-white'>
         <div className='container-page py-10'>
           <nav className='mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-500'>
-            <Link href='/' className='hover:text-brand-700'>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
               {t('Home')}
-            </Link>
+            </LocalizedLink>
             <span>/</span>
-            <Link href='/#doctors' className='hover:text-brand-700'>
+            <LocalizedLink href='/#doctors' className='hover:text-brand-700'>
               {t('Doctors')}
-            </Link>
+            </LocalizedLink>
             <span>/</span>
             <span className='text-ink-700'>{doctor.name}</span>
           </nav>
@@ -730,12 +730,12 @@ function SimilarSidebar({
                 />
               </div>
               <div className='min-w-0 flex-1'>
-                <Link
+                <LocalizedLink
                   href={`/doctors/${d.slug}`}
                   className='block text-sm font-semibold text-ink-900 hover:text-brand-700'
                 >
                   {d.name}
-                </Link>
+                </LocalizedLink>
                 <div className='text-xs text-ink-500'>{t(d.specialty)}</div>
                 <div className='text-xs text-ink-500'>{d.hospital}</div>
                 <div className='mt-1 flex items-center gap-2 text-xs'>

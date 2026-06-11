@@ -1,5 +1,5 @@
 import { ArrowUpRight, ShieldCheck, Stethoscope } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 import { HomeData } from '@/lib/data/home';
@@ -9,7 +9,7 @@ type Treatment = HomeData['treatments'][number];
 export function TreatmentCard({ t }: { t: Treatment }) {
   const href = t.href ?? '/treatments';
   return (
-    <Link
+    <LocalizedLink
       href={href}
       className='group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl'
     >
@@ -73,6 +73,6 @@ export function TreatmentCard({ t }: { t: Treatment }) {
           </span>
         </div>
       </div>
-    </Link>
+    </LocalizedLink>
   );
 }

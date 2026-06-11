@@ -9,7 +9,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -193,12 +193,12 @@ function HospitalCard({ h: rawH }: { h: Hospital }) {
         <Button size='sm' variant='secondary'>
           {t('Download Brochure')}
         </Button>
-        <Link
+        <LocalizedLink
           href={`/hospitals/${h.slug}`}
           className='ml-auto text-sm font-medium text-brand-600 transition-colors hover:text-brand-700'
         >
           {t('View profile')} →
-        </Link>
+        </LocalizedLink>
       </div>
     </article>
   );
@@ -324,9 +324,9 @@ export function HospitalListingClient() {
         {/* Header */}
         <div className='mb-8'>
           <nav className='mb-3 flex items-center gap-1.5 text-xs text-ink-500'>
-            <Link href='/' className='hover:text-brand-700'>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
               {t('Home')}
-            </Link>
+            </LocalizedLink>
             <span>/</span>
             <span className='text-ink-700'>{t('Partner Hospitals')}</span>
           </nav>

@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Award, BriefcaseMedical, Star } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { SmartImage } from '@/components/ui/SmartImage';
 import { DOCTORS } from '@/lib/data/doctors';
@@ -56,7 +56,7 @@ export function DoctorsListingClient() {
       <section className='container-page py-10 lg:py-14'>
         <div className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
           {doctors.map((d) => (
-            <Link
+            <LocalizedLink
               key={d.slug}
               href={`/doctors/${d.slug}`}
               className='group flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl'
@@ -123,7 +123,7 @@ export function DoctorsListingClient() {
                   </span>
                 </div>
               </div>
-            </Link>
+            </LocalizedLink>
           ))}
         </div>
       </section>

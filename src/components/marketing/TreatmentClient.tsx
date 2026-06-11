@@ -17,7 +17,7 @@ import {
   Syringe,
   X,
 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import * as React from 'react';
 
 import { Accordion } from '@/components/ui/Accordion';
@@ -71,13 +71,13 @@ export function TreatmentClient() {
       <section className='border-b border-surface-border bg-gradient-to-b from-brand-50/40 to-white'>
         <div className='container-page py-10 lg:py-14'>
           <nav className='mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-500'>
-            <Link href='/' className='hover:text-brand-700'>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
               {t('Home')}
-            </Link>
+            </LocalizedLink>
             <span>/</span>
-            <Link href='/' className='hover:text-brand-700'>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
               {t('Treatments')}
-            </Link>
+            </LocalizedLink>
             <span>/</span>
             <span className='text-ink-700'>{treatment.category}</span>
           </nav>
@@ -515,11 +515,11 @@ function DoctorsTab() {
             </div>
             <div className='mt-4 flex flex-wrap gap-2'>
               <Button size='sm'>{t('Book Consultation')}</Button>
-              <Link href={`/doctors/${d.slug}`}>
+              <LocalizedLink href={`/doctors/${d.slug}`}>
                 <Button size='sm' variant='secondary'>
                   {t('View Full Profile')}
                 </Button>
-              </Link>
+              </LocalizedLink>
             </div>
           </div>
         </article>
