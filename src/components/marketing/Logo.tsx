@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { cn } from '@/lib/utils';
 
@@ -11,7 +11,7 @@ export function Logo({
   variant?: 'default' | 'compact';
 }) {
   return (
-    <Link
+    <LocalizedLink
       href='/'
       aria-label='Nix Healthcare — Heal in India'
       className={cn('inline-flex items-center', className)}
@@ -27,6 +27,6 @@ export function Logo({
           variant === 'compact' ? 'h-7' : 'h-9 lg:h-10',
         )}
       />
-    </Link>
+    </LocalizedLink>
   );
 }

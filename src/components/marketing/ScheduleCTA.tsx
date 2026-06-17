@@ -25,13 +25,20 @@ export function ScheduleCTA() {
           </div>
 
           <div className='relative max-w-2xl'>
-            <h2 className='text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[64px]'>
-              Schedule Your Appointment With us
+            <h2 className='text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[48px]'>
+              Start Your Treatment Journey with Nix Hospital
             </h2>
             <p className='mt-6 max-w-xl text-base leading-relaxed text-white/85 lg:text-lg'>
-              Schedule your appointment with us easily and at your convenience.
-              Choose your preferred time, and we&rsquo;ll ensure a smooth and
-              hassle-free experience tailored to your needs.
+              Whether you are seeking neurosurgery, cancer treatment, heart
+              surgery, orthopaedic care, organ transplantation, IVF treatment,
+              ENT surgery, urology treatment, or specialized paediatric care,
+              Nix Hospital is committed to delivering trusted medical care with
+              compassion and excellence.
+            </p>
+            <p className='mt-4 max-w-xl text-base leading-relaxed text-white/85 lg:text-lg'>
+              Contact our international patient team today and discover why
+              patients from CIS countries choose Nix Hospital as their preferred
+              healthcare destination in India.
             </p>
 
             <button

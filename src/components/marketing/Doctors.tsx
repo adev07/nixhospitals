@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Award, BriefcaseMedical, Star } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 import { DOCTORS } from '@/lib/data/doctors';
@@ -16,7 +16,7 @@ const SLUG_BY_NAME = Object.fromEntries(
 export function Doctors() {
   const home = useHome();
   return (
-    <section id='doctors' className='section-pad'>
+    <section id='doctors' className='section-pad bg-surface-muted'>
       <div className='container-page'>
         <div className='mx-auto max-w-3xl text-center'>
           <span className='eyebrow'>{home.doctors_eyebrow}</span>
@@ -97,13 +97,13 @@ export function Doctors() {
             );
 
             return slug ? (
-              <Link
+              <LocalizedLink
                 key={d.name}
                 href={`/doctors/${slug}`}
                 className='block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-xl'
               >
                 {card}
-              </Link>
+              </LocalizedLink>
             ) : (
               <div key={d.name}>{card}</div>
             );
@@ -111,13 +111,13 @@ export function Doctors() {
         </div>
 
         <div className='mt-10 flex justify-center'>
-          <Link
+          <LocalizedLink
             href='/doctors'
             className='inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50'
           >
             {home.doctors_browse_btn}
             <ArrowUpRight className='h-4 w-4' />
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
     </section>

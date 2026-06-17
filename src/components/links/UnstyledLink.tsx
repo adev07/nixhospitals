@@ -1,6 +1,9 @@
+'use client';
+
 import Link, { LinkProps } from 'next/link';
 import * as React from 'react';
 
+import { useLocalizedHref } from '@/lib/i18n/useHome';
 import { cn } from '@/lib/utils';
 
 export type UnstyledLinkProps = {
@@ -13,6 +16,7 @@ export type UnstyledLinkProps = {
 
 const UnstyledLink = React.forwardRef<HTMLAnchorElement, UnstyledLinkProps>(
   ({ children, href, openNewTab, className, nextLinkProps, ...rest }, ref) => {
+    const localize = useLocalizedHref();
     const isNewTab =
       openNewTab !== undefined
         ? openNewTab
@@ -21,7 +25,7 @@ const UnstyledLink = React.forwardRef<HTMLAnchorElement, UnstyledLinkProps>(
     if (!isNewTab) {
       return (
         <Link
-          href={href}
+          href={localize(href)}
           ref={ref}
           className={className}
           {...rest}

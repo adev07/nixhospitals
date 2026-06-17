@@ -6,7 +6,7 @@ import { useHome } from '@/lib/i18n/useHome';
 export function FAQ() {
   const home = useHome();
   return (
-    <section className='section-pad bg-surface-muted'>
+    <section className='section-pad bg-white'>
       <div className='container-page'>
         <div className='mx-auto max-w-2xl text-center'>
           <span className='eyebrow'>{home.faq_eyebrow}</span>

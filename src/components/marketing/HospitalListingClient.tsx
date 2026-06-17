@@ -9,7 +9,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -29,6 +29,7 @@ import {
   ratingCount,
   specCount,
 } from '@/lib/data/hospitals';
+import { useT, useTranslatedData } from '@/lib/i18n/useTranslated';
 import { cn } from '@/lib/utils';
 
 type SortBy = 'Most Popular' | 'Highest Rated' | 'Most Reviews' | 'Featured First';
@@ -48,6 +49,7 @@ function FilterGroup({
   onToggle: (v: string) => void;
   showSeeMore?: boolean;
 }) {
+  const t = useT();
   const [expanded, setExpanded] = React.useState(false);
   const [open, setOpen] = React.useState(true);
   const visible = expanded ? items : items.slice(0, 5);
@@ -80,7 +82,7 @@ function FilterGroup({
                 onChange={() => onToggle(item)}
                 className='h-4 w-4 rounded border-surface-border text-brand-600 focus:ring-brand-500'
               />
-              <span className='flex-1'>{item}</span>
+              <span className='flex-1'>{t(item)}</span>
               {countMap && (
                 <span className='text-xs text-ink-400'>{countMap[item]}</span>
               )}
@@ -92,7 +94,9 @@ function FilterGroup({
               onClick={() => setExpanded((e) => !e)}
               className='text-xs font-medium text-brand-600 hover:text-brand-700'
             >
-              {expanded ? '− Show less' : `+ ${items.length - 5} more`}
+              {expanded
+                ? `− ${t('Show less')}`
+                : `+ ${items.length - 5} ${t('more')}`}
             </button>
           )}
         </div>
@@ -101,7 +105,9 @@ function FilterGroup({
   );
 }
 
-function HospitalCard({ h }: { h: Hospital }) {
+function HospitalCard({ h: rawH }: { h: Hospital }) {
+  const t = useT();
+  const h = useTranslatedData(rawH, `hospital:${rawH.slug}`);
   return (
     <article
       className={cn(
@@ -132,13 +138,14 @@ function HospitalCard({ h }: { h: Hospital }) {
             {h.location}
           </div>
           <div className='mt-1 text-xs text-ink-500'>
-            Est. {h.est} · {h.beds} Beds · {h.reviews.toLocaleString()} reviews
+            {t('Est.')} {h.est} · {h.beds} {t('Beds')} ·{' '}
+            {h.reviews.toLocaleString()} {t('reviews')}
           </div>
 
           <div className='mt-3 flex flex-wrap gap-1.5'>
             {h.featured && (
               <span className='inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700'>
-                Featured
+                {t('Featured')}
               </span>
             )}
             {h.accreditation.map((a) => (
@@ -180,24 +187,25 @@ function HospitalCard({ h }: { h: Hospital }) {
 
       <div className='flex flex-wrap items-center gap-3 p-4'>
         <Button size='sm'>
-          Get Free Quote
+          {t('Get Free Quote')}
           <ArrowRight className='h-3.5 w-3.5' />
         </Button>
         <Button size='sm' variant='secondary'>
-          Download Brochure
+          {t('Download Brochure')}
         </Button>
-        <Link
+        <LocalizedLink
           href={`/hospitals/${h.slug}`}
           className='ml-auto text-sm font-medium text-brand-600 transition-colors hover:text-brand-700'
         >
-          View profile →
-        </Link>
+          {t('View profile')} →
+        </LocalizedLink>
       </div>
     </article>
   );
 }
 
 export function HospitalListingClient() {
+  const t = useT();
   const [selectedCities, setSelectedCities] = React.useState<string[]>([]);
   const [selectedSpecs, setSelectedSpecs] = React.useState<string[]>([]);
   const [selectedAccr, setSelectedAccr] = React.useState<string[]>([]);
@@ -258,33 +266,33 @@ export function HospitalListingClient() {
   const Sidebar = (
     <aside className='space-y-0'>
       <div className='flex items-center justify-between border-b border-surface-border pb-3'>
-        <span className='text-sm font-semibold text-ink-900'>Filters</span>
+        <span className='text-sm font-semibold text-ink-900'>{t('Filters')}</span>
         {filtersActive > 0 && (
           <button
             type='button'
             onClick={clearAll}
             className='text-xs font-medium text-brand-600 hover:text-brand-700'
           >
-            Clear all ({filtersActive})
+            {t('Clear all')} ({filtersActive})
           </button>
         )}
       </div>
       <FilterGroup
-        title='City'
+        title={t('City')}
         items={CITIES}
         countMap={cityCount}
         selected={selectedCities}
         onToggle={(v) => toggle(selectedCities, setSelectedCities, v)}
       />
       <FilterGroup
-        title='Specialty'
+        title={t('Specialty')}
         items={SPECIALTIES}
         countMap={specCount}
         selected={selectedSpecs}
         onToggle={(v) => toggle(selectedSpecs, setSelectedSpecs, v)}
       />
       <FilterGroup
-        title='Accreditation'
+        title={t('Accreditation')}
         items={ACCREDITATIONS}
         countMap={accrCount}
         selected={selectedAccr}
@@ -292,7 +300,7 @@ export function HospitalListingClient() {
         showSeeMore={false}
       />
       <FilterGroup
-        title='Treatment Cost'
+        title={t('Treatment Cost')}
         items={COST_RANGES}
         countMap={costCount}
         selected={selectedCost}
@@ -300,7 +308,7 @@ export function HospitalListingClient() {
         showSeeMore={false}
       />
       <FilterGroup
-        title='Patient Rating'
+        title={t('Patient Rating')}
         items={RATINGS}
         countMap={ratingCount}
         selected={selectedRating}
@@ -316,18 +324,20 @@ export function HospitalListingClient() {
         {/* Header */}
         <div className='mb-8'>
           <nav className='mb-3 flex items-center gap-1.5 text-xs text-ink-500'>
-            <Link href='/' className='hover:text-brand-700'>
-              Home
-            </Link>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
+              {t('Home')}
+            </LocalizedLink>
             <span>/</span>
-            <span className='text-ink-700'>Partner Hospitals</span>
+            <span className='text-ink-700'>{t('Partner Hospitals')}</span>
           </nav>
           <h1 className='text-3xl tracking-tight text-ink-900 lg:text-4xl'>
-            Partner Hospitals in India
+            {t('Partner Hospitals in India')}
           </h1>
           <p className='mt-2 text-sm text-ink-500'>
-            JCI and NABH-accredited hospitals trusted by 80,000+ international
-            patients · {filtered.length} hospitals
+            {t(
+              'JCI and NABH-accredited hospitals trusted by 80,000+ international patients',
+            )}{' '}
+            · {filtered.length} {t('hospitals')}
           </p>
         </div>
 
@@ -338,7 +348,7 @@ export function HospitalListingClient() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder='Search hospital name or city'
+              placeholder={t('Search hospital name or city')}
               className='h-9 w-full border-0 bg-transparent p-0 text-sm focus:outline-none focus:ring-0'
             />
             {search && (
@@ -358,20 +368,20 @@ export function HospitalListingClient() {
             className='inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 py-2 text-sm font-medium text-ink-700 lg:hidden'
           >
             <Filter className='h-4 w-4' />
-            Filters {filtersActive > 0 && `(${filtersActive})`}
+            {t('Filters')} {filtersActive > 0 && `(${filtersActive})`}
           </button>
 
           <div className='flex items-center gap-2 text-sm'>
-            <span className='hidden text-ink-500 sm:inline'>Sort by</span>
+            <span className='hidden text-ink-500 sm:inline'>{t('Sort by')}</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortBy)}
               className='rounded-lg border border-surface-border bg-white py-2 pl-3 pr-9 text-sm text-ink-700 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500'
             >
-              <option>Most Popular</option>
-              <option>Highest Rated</option>
-              <option>Most Reviews</option>
-              <option>Featured First</option>
+              <option value='Most Popular'>{t('Most Popular')}</option>
+              <option value='Highest Rated'>{t('Highest Rated')}</option>
+              <option value='Most Reviews'>{t('Most Reviews')}</option>
+              <option value='Featured First'>{t('Featured First')}</option>
             </select>
           </div>
         </div>
@@ -391,13 +401,13 @@ export function HospitalListingClient() {
               <div className='rounded-xl border border-surface-border bg-white p-10 text-center'>
                 <Search className='mx-auto h-8 w-8 text-ink-400' />
                 <div className='mt-3 text-base font-semibold text-ink-900'>
-                  No hospitals found
+                  {t('No hospitals found')}
                 </div>
                 <p className='mt-1 text-sm text-ink-500'>
-                  Try adjusting your filters or search query.
+                  {t('Try adjusting your filters or search query.')}
                 </p>
                 <Button onClick={clearAll} className='mt-4'>
-                  Clear Filters
+                  {t('Clear Filters')}
                 </Button>
               </div>
             ) : (
@@ -417,7 +427,7 @@ export function HospitalListingClient() {
           <div className='absolute inset-y-0 right-0 w-full max-w-xs overflow-y-auto bg-white p-5'>
             <div className='mb-2 flex items-center justify-between'>
               <span className='text-base font-semibold text-ink-900'>
-                Filters
+                {t('Filters')}
               </span>
               <button
                 type='button'
@@ -433,7 +443,7 @@ export function HospitalListingClient() {
               className='mt-4 w-full'
               onClick={() => setDrawerOpen(false)}
             >
-              Show {filtered.length} results
+              {t('Show')} {filtered.length} {t('results')}
             </Button>
           </div>
         </div>

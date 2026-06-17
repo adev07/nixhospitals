@@ -17,7 +17,7 @@ import {
   Syringe,
   X,
 } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import * as React from 'react';
 
 import { Accordion } from '@/components/ui/Accordion';
@@ -27,6 +27,7 @@ import {
   TREATMENT_DOCTORS,
   TREATMENT_TABS,
 } from '@/lib/data/treatments';
+import { useT, useTranslatedData } from '@/lib/i18n/useTranslated';
 import { cn } from '@/lib/utils';
 
 const factIconMap = {
@@ -60,6 +61,9 @@ type Tab = (typeof TREATMENT_TABS)[number];
 
 export function TreatmentClient() {
   const [tab, setTab] = React.useState<Tab>('Overview');
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
+  const tabLabels = useTranslatedData([...TREATMENT_TABS], 'treatment-tabs');
 
   return (
     <>
@@ -67,39 +71,39 @@ export function TreatmentClient() {
       <section className='border-b border-surface-border bg-gradient-to-b from-brand-50/40 to-white'>
         <div className='container-page py-10 lg:py-14'>
           <nav className='mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-500'>
-            <Link href='/' className='hover:text-brand-700'>
-              Home
-            </Link>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
+              {t('Home')}
+            </LocalizedLink>
             <span>/</span>
-            <Link href='/' className='hover:text-brand-700'>
-              Treatments
-            </Link>
+            <LocalizedLink href='/' className='hover:text-brand-700'>
+              {t('Treatments')}
+            </LocalizedLink>
             <span>/</span>
-            <span className='text-ink-700'>{TREATMENT.category}</span>
+            <span className='text-ink-700'>{treatment.category}</span>
           </nav>
 
           <div className='flex flex-wrap items-center gap-2'>
             <span className='inline-flex items-center rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-medium text-brand-700'>
-              {TREATMENT.category}
+              {treatment.category}
             </span>
             <span className='inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700'>
-              98.2% Success Rate
+              98.2% {t('Success Rate')}
             </span>
             <span className='inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700'>
-              Most Requested
+              {t('Most Requested')}
             </span>
           </div>
 
           <h1 className='mt-4 max-w-3xl text-3xl tracking-tight text-ink-900 lg:text-[44px]'>
-            {TREATMENT.name}
+            {treatment.name}
           </h1>
           <p className='mt-3 max-w-2xl text-base leading-relaxed text-ink-500'>
-            {TREATMENT.tagline}
+            {treatment.tagline}
           </p>
 
           {/* Key facts */}
           <div className='mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6'>
-            {TREATMENT.keyFacts.map((f) => {
+            {treatment.keyFacts.map((f) => {
               const Icon = factIconMap[f.icon];
               return (
                 <div
@@ -120,19 +124,19 @@ export function TreatmentClient() {
 
           {/* Tabs */}
           <div className='mt-10 -mx-2 flex gap-1 overflow-x-auto border-b border-surface-border px-2'>
-            {TREATMENT_TABS.map((t) => (
+            {TREATMENT_TABS.map((tabKey, i) => (
               <button
-                key={t}
+                key={tabKey}
                 type='button'
-                onClick={() => setTab(t)}
+                onClick={() => setTab(tabKey)}
                 className={cn(
                   'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors',
-                  tab === t
+                  tab === tabKey
                     ? 'border-brand-600 text-brand-700'
                     : 'border-transparent text-ink-500 hover:text-ink-900',
                 )}
               >
-                {t}
+                {tabLabels[i]}
               </button>
             ))}
           </div>
@@ -155,48 +159,48 @@ export function TreatmentClient() {
             <div className='overflow-hidden rounded-xl border border-surface-border bg-white'>
               <div className='bg-brand-600 p-5 text-white'>
                 <div className='text-xs uppercase tracking-wider text-white/70'>
-                  Free Cost Estimate
+                  {t('Free Cost Estimate')}
                 </div>
                 <div className='mt-1 text-base font-semibold'>
-                  For CABG at any partner hospital
+                  {t('For CABG at any partner hospital')}
                 </div>
               </div>
               <div className='space-y-3 p-5'>
                 <input
-                  placeholder='Your name'
+                  placeholder={t('Your name')}
                   className='h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500'
                 />
                 <input
-                  placeholder='Phone or WhatsApp'
+                  placeholder={t('Phone or WhatsApp')}
                   className='h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500'
                 />
                 <input
-                  placeholder='Your country'
+                  placeholder={t('Your country')}
                   className='h-10 w-full rounded-lg border border-surface-border bg-white px-3 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500'
                 />
                 <Button className='w-full'>
-                  Get Free Quote
+                  {t('Get Free Quote')}
                   <ArrowRight className='h-4 w-4' />
                 </Button>
                 <div className='text-center text-[11px] text-ink-500'>
-                  Secure · Reply in 2 hours · No obligation
+                  {t('Secure · Reply in 2 hours · No obligation')}
                 </div>
               </div>
             </div>
 
             <div className='rounded-xl border border-surface-border bg-white p-5'>
               <div className='text-xs font-semibold uppercase tracking-wider text-ink-700'>
-                Treatment Summary
+                {t('Treatment Summary')}
               </div>
               <dl className='mt-3 space-y-2 text-sm'>
                 {[
-                  ['Procedure', 'Open-heart surgery'],
-                  ['Anaesthesia', 'General'],
-                  ['Duration', '3 to 6 hours'],
-                  ['Stay', '7 to 14 days'],
-                  ['Recovery', '6 to 8 weeks'],
-                  ['Success', '98.2%'],
-                  ['Starting', '₹2.8L'],
+                  [t('Procedure'), t('Open-heart surgery')],
+                  [t('Anaesthesia'), t('General')],
+                  [t('Duration'), t('3 to 6 hours')],
+                  [t('Stay'), t('7 to 14 days')],
+                  [t('Recovery'), t('6 to 8 weeks')],
+                  [t('Success'), '98.2%'],
+                  [t('Starting'), '₹2.8L'],
                 ].map(([k, v]) => (
                   <div
                     key={k}
@@ -211,16 +215,16 @@ export function TreatmentClient() {
 
             <div className='rounded-xl border border-emerald-100 bg-emerald-50/40 p-5'>
               <div className='text-sm font-semibold text-emerald-800'>
-                Chat with a Specialist
+                {t('Chat with a Specialist')}
               </div>
               <p className='mt-1 text-xs leading-relaxed text-ink-500'>
-                Talk to a cardiac care coordinator. Free, no commitment.
+                {t('Talk to a cardiac care coordinator. Free, no commitment.')}
               </p>
               <Button
                 size='sm'
                 className='mt-3 w-full bg-emerald-600 hover:bg-emerald-700'
               >
-                Start WhatsApp chat
+                {t('Start WhatsApp chat')}
               </Button>
             </div>
           </aside>
@@ -231,11 +235,13 @@ export function TreatmentClient() {
 }
 
 function OverviewTab() {
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
   return (
     <div className='space-y-6'>
       <div className='rounded-xl border border-surface-border bg-white p-6'>
-        <h2 className='text-xl text-ink-900'>What is CABG Surgery?</h2>
-        {TREATMENT.overview.map((p, i) => (
+        <h2 className='text-xl text-ink-900'>{t('What is CABG Surgery?')}</h2>
+        {treatment.overview.map((p, i) => (
           <p
             key={i}
             className='mt-3 text-[15px] leading-relaxed text-ink-500'
@@ -248,10 +254,10 @@ function OverviewTab() {
       <div className='grid gap-4 sm:grid-cols-2'>
         <div className='rounded-xl border border-emerald-100 bg-white p-6'>
           <div className='text-sm font-semibold text-emerald-700'>
-            What&apos;s Included
+            {t("What's Included")}
           </div>
           <ul className='mt-3 space-y-2'>
-            {TREATMENT.included.map((item) => (
+            {treatment.included.map((item) => (
               <li
                 key={item}
                 className='flex items-start gap-2 text-sm text-ink-700'
@@ -264,10 +270,10 @@ function OverviewTab() {
         </div>
         <div className='rounded-xl border border-rose-100 bg-white p-6'>
           <div className='text-sm font-semibold text-rose-700'>
-            Not Included
+            {t('Not Included')}
           </div>
           <ul className='mt-3 space-y-2'>
-            {TREATMENT.notIncluded.map((item) => (
+            {treatment.notIncluded.map((item) => (
               <li
                 key={item}
                 className='flex items-start gap-2 text-sm text-ink-500'
@@ -284,14 +290,16 @@ function OverviewTab() {
 }
 
 function ProcedureTab() {
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
   return (
     <div className='rounded-xl border border-surface-border bg-white p-6 lg:p-8'>
-      <h2 className='text-xl text-ink-900'>Step-by-step Procedure</h2>
+      <h2 className='text-xl text-ink-900'>{t('Step-by-step Procedure')}</h2>
       <p className='mt-2 text-sm text-ink-500'>
-        From arrival to full recovery.
+        {t('From arrival to full recovery.')}
       </p>
       <div className='mt-8 grid gap-4 sm:grid-cols-2'>
-        {TREATMENT.procedure.map((step) => {
+        {treatment.procedure.map((step) => {
           const Icon = procedureIconMap[step.icon];
           return (
             <div
@@ -305,7 +313,7 @@ function ProcedureTab() {
                 <div>
                   <div className='flex items-center gap-2'>
                     <span className='text-xs font-bold text-brand-600'>
-                      Step {step.step}
+                      {t('Step')} {step.step}
                     </span>
                     <span className='inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700'>
                       {step.duration}
@@ -328,27 +336,29 @@ function ProcedureTab() {
 }
 
 function CostTab() {
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
   return (
     <div className='space-y-6'>
       <div className='overflow-hidden rounded-xl border border-surface-border bg-white'>
         <div className='border-b border-surface-border p-5'>
-          <h2 className='text-xl text-ink-900'>Cost Comparison by Country</h2>
+          <h2 className='text-xl text-ink-900'>{t('Cost Comparison by Country')}</h2>
           <p className='mt-1 text-sm text-ink-500'>
-            Same surgery, drastically different prices.
+            {t('Same surgery, drastically different prices.')}
           </p>
         </div>
         <div className='overflow-x-auto'>
           <table className='w-full text-sm'>
             <thead className='bg-surface-muted text-left text-xs uppercase tracking-wider text-ink-500'>
               <tr>
-                <th className='px-5 py-3 font-semibold'>Country</th>
-                <th className='px-5 py-3 font-semibold'>Cost</th>
-                <th className='px-5 py-3 font-semibold'>USD</th>
-                <th className='px-5 py-3 font-semibold'>vs. India</th>
+                <th className='px-5 py-3 font-semibold'>{t('Country')}</th>
+                <th className='px-5 py-3 font-semibold'>{t('Cost')}</th>
+                <th className='px-5 py-3 font-semibold'>{t('USD')}</th>
+                <th className='px-5 py-3 font-semibold'>{t('vs. India')}</th>
               </tr>
             </thead>
             <tbody>
-              {TREATMENT.costComparison.map((row) => (
+              {treatment.costComparison.map((row) => (
                 <tr
                   key={row.country}
                   className={cn(
@@ -361,7 +371,7 @@ function CostTab() {
                     {row.country}
                     {row.highlight && (
                       <span className='ml-2 inline-flex items-center rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-semibold uppercase text-white'>
-                        Baseline
+                        {t('Baseline')}
                       </span>
                     )}
                   </td>
@@ -392,15 +402,18 @@ function CostTab() {
 }
 
 function RisksTab() {
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
   return (
     <div className='rounded-xl border border-surface-border bg-white p-6'>
-      <h2 className='text-xl text-ink-900'>Risks & Complications</h2>
+      <h2 className='text-xl text-ink-900'>{t('Risks & Complications')}</h2>
       <p className='mt-2 text-sm text-ink-500'>
-        All surgical procedures carry risks. Your surgeon will discuss these
-        with you in detail.
+        {t(
+          'All surgical procedures carry risks. Your surgeon will discuss these with you in detail.',
+        )}
       </p>
       <ul className='mt-6 grid gap-3 sm:grid-cols-2'>
-        {TREATMENT.risks.map((r) => (
+        {treatment.risks.map((r) => (
           <li
             key={r.label}
             className='flex items-center justify-between rounded-lg border border-surface-border bg-surface-muted p-4'
@@ -417,7 +430,7 @@ function RisksTab() {
                 riskToneMap[r.level],
               )}
             >
-              {r.level}
+              {t(r.level)}
             </span>
           </li>
         ))}
@@ -427,31 +440,37 @@ function RisksTab() {
 }
 
 function FAQTab() {
+  const t = useT();
+  const treatment = useTranslatedData(TREATMENT, 'treatment');
   return (
     <div className='rounded-xl border border-surface-border bg-white p-6 lg:p-8'>
-      <h2 className='text-xl text-ink-900'>Frequently Asked Questions</h2>
+      <h2 className='text-xl text-ink-900'>{t('Frequently Asked Questions')}</h2>
       <p className='mt-2 text-sm text-ink-500'>
-        Answers to the most common questions from international CABG patients.
+        {t(
+          'Answers to the most common questions from international CABG patients.',
+        )}
       </p>
       <div className='mt-6'>
-        <Accordion items={TREATMENT.faqs} />
+        <Accordion items={treatment.faqs} />
       </div>
     </div>
   );
 }
 
 function DoctorsTab() {
+  const t = useT();
+  const doctors = useTranslatedData(TREATMENT_DOCTORS, 'treatment-doctors');
   return (
     <div className='space-y-4'>
       <div className='rounded-xl border border-surface-border bg-white p-5'>
         <h2 className='text-lg text-ink-900'>
-          Top {TREATMENT_DOCTORS.length} CABG Surgeons in India
+          {t('Top')} {doctors.length} {t('CABG Surgeons in India')}
         </h2>
         <p className='mt-1 text-xs text-ink-500'>
-          Verified by patient volume and success rate.
+          {t('Verified by patient volume and success rate.')}
         </p>
       </div>
-      {TREATMENT_DOCTORS.map((d) => (
+      {doctors.map((d) => (
         <article
           key={d.slug}
           className='flex flex-col gap-4 rounded-xl border border-surface-border bg-white p-6 sm:flex-row'
@@ -479,9 +498,9 @@ function DoctorsTab() {
             </p>
             <div className='mt-3 grid grid-cols-3 gap-2'>
               {[
-                { l: 'Experience', v: d.exp },
-                { l: 'CABG Volume', v: d.cabg },
-                { l: 'Rating', v: `${d.rating}/5` },
+                { l: t('Experience'), v: d.exp },
+                { l: t('CABG Volume'), v: d.cabg },
+                { l: t('Rating'), v: `${d.rating}/5` },
               ].map((s) => (
                 <div
                   key={s.l}
@@ -495,12 +514,12 @@ function DoctorsTab() {
               ))}
             </div>
             <div className='mt-4 flex flex-wrap gap-2'>
-              <Button size='sm'>Book Consultation</Button>
-              <Link href={`/doctors/${d.slug}`}>
+              <Button size='sm'>{t('Book Consultation')}</Button>
+              <LocalizedLink href={`/doctors/${d.slug}`}>
                 <Button size='sm' variant='secondary'>
-                  View Full Profile
+                  {t('View Full Profile')}
                 </Button>
-              </Link>
+              </LocalizedLink>
             </div>
           </div>
         </article>

@@ -26,7 +26,9 @@ export function Hero() {
           <h1 className='mt-6 text-[44px] leading-[1.05] tracking-tight text-ink-900 sm:text-5xl lg:text-[60px]'>
             {home.hero_h1_1}
             <br />
-            <span className='text-brand-600'>{home.hero_h1_2}</span>
+            <span className='mt-3 block text-[22px] font-semibold leading-snug text-brand-600 sm:text-[26px] lg:text-[30px]'>
+              {home.hero_h1_2}
+            </span>
           </h1>
 
           <p className='mt-6 max-w-xl text-base leading-relaxed text-ink-500 lg:text-lg'>

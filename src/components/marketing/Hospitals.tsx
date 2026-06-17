@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Globe2, MapPin, Star, Stethoscope } from 'lucide-react';
-import Link from 'next/link';
+import LocalizedLink from '../links/LocalizedLink';
 import { SmartImage as Image } from '@/components/ui/SmartImage';
 
 import { useHome } from '@/lib/i18n/useHome';
@@ -110,13 +110,13 @@ export function Hospitals() {
                   <span className='text-[11px] font-semibold text-emerald-600'>
                     {h.stat4.val} {h.stat4.label.toLowerCase()}
                   </span>
-                  <Link
+                  <LocalizedLink
                     href='/hospitals'
                     aria-label={`View ${h.name}`}
                     className='flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white'
                   >
                     <ArrowUpRight className='h-4 w-4' />
-                  </Link>
+                  </LocalizedLink>
                 </div>
               </div>
             </article>
@@ -124,13 +124,13 @@ export function Hospitals() {
         </div>
 
         <div className='mt-10 flex justify-center'>
-          <Link
+          <LocalizedLink
             href='/hospitals'
             className='inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50'
           >
             {home.hospitals_all_btn}
             <ArrowUpRight className='h-4 w-4' />
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
     </section>

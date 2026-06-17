@@ -1,5 +1,4 @@
 import i18n from 'i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
 import { DEFAULT_LANGUAGE, LANGUAGE_CODES, LanguageCode } from './languages';
@@ -28,25 +27,23 @@ const RESOURCES: Record<LanguageCode, Record<string, string>> = {
   sw: sw as Record<string, string>,
 };
 
+export const LANG_STORAGE_KEY = 'nix-lang';
+
 if (!i18n.isInitialized) {
-  i18n
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      resources: Object.fromEntries(
-        Object.entries(RESOURCES).map(([k, v]) => [k, { paths: v }]),
-      ),
-      ns: ['paths'],
-      defaultNS: 'paths',
-      fallbackLng: DEFAULT_LANGUAGE,
-      supportedLngs: LANGUAGE_CODES,
-      interpolation: { escapeValue: false },
-      detection: {
-        order: ['localStorage', 'navigator'],
-        caches: ['localStorage'],
-        lookupLocalStorage: 'nix-lang',
-      },
-    });
+  i18n.use(initReactI18next).init({
+    resources: Object.fromEntries(
+      Object.entries(RESOURCES).map(([k, v]) => [k, { paths: v }]),
+    ),
+    ns: ['paths'],
+    defaultNS: 'paths',
+    // Always initialise with the default language so the server render and the
+    // first client render agree (avoids React hydration mismatches). The saved
+    // language is applied client-side after mount by the I18nProvider.
+    lng: DEFAULT_LANGUAGE,
+    fallbackLng: DEFAULT_LANGUAGE,
+    supportedLngs: LANGUAGE_CODES,
+    interpolation: { escapeValue: false },
+  });
 }
 
 export { RESOURCES };
